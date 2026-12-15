@@ -32,8 +32,12 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-// TODO: Gerçek alan adıyla değiştirin (Open Graph / kanonik URL'ler için).
-const siteUrl = "https://tweed.example";
+// Üretim adresi: NEXT_PUBLIC_SITE_URL → Vercel'in üretim alan adı → yer tutucu.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "https://tweed.example");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
