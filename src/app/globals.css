@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   TWEED design tokens
+   Yön: koyu bordo/maroon zemin, tartan plaid doku, pembe piksel başlıklar,
+   pembe el yazısı vurgular, krem kâğıt ve klasik serif tipografi.
+   Ayrıntılı gerekçe: docs/design-direction.md
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Maroon / burgundy — koyu #2a0508 → #7a1626 aralığı */
+  --color-maroon-950: #1a0306;
+  --color-maroon-900: #2a0508;
+  --color-maroon-850: #34070c;
+  --color-maroon-800: #400a11;
+  --color-maroon-700: #55101b;
+  --color-maroon-600: #671323;
+  --color-maroon-500: #7a1626;
+  --color-maroon-400: #9a3243;
+  --color-maroon-300: #c06877;
+
+  /* Pembe vurgular */
+  --color-pink-100: #fdeef3;
+  --color-pink-200: #fbdce6;
+  --color-pink-300: #f7c4d4;
+  --color-pink-400: #ec9cb6;
+  --color-pink-500: #dc7a9b;
+
+  /* Krem, altın ve yardımcı tonlar */
+  --color-cream: #f4ebdd;
+  --color-cream-dim: #dccfbc;
+  --color-gold: #d2a85c;
+  --color-gold-deep: #8f6a2e;
+  --color-panel: #566374;
+  --color-sage: #7f9c86;
+
+  /* Tipografi — next/font değişkenleri layout.tsx içinde bağlanır.
+     Türkçe karakterler (ı İ ş Ş ğ Ğ ü Ü ö Ö ç Ç) üç fontta da doğrulandı;
+     yine de her aile için sistem yedekleri tanımlıdır. */
+  --font-pixel: var(--font-press-start), "Press Start 2P", "Courier New", ui-monospace, monospace;
+  --font-script: var(--font-pinyon), "Pinyon Script", "Segoe Script", "Brush Script MT", cursive;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+
+  /* Gölgeler */
+  --shadow-card: 0 18px 40px -18px rgb(8 1 3 / 0.85), 0 4px 10px rgb(8 1 3 / 0.45);
+  --shadow-tile: 0 24px 60px -30px rgb(8 1 3 / 0.9);
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-maroon-950);
+    color: var(--color-cream);
+    font-family: var(--font-serif);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-pink-300);
+    color: var(--color-maroon-950);
+  }
+
+  /* Klavye odağı: koyu ve açık zeminlerde de görünen çift halka */
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-pink-200);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--color-maroon-950);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Doku ve dekoratif yardımcılar
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Tartan plaid: bordo zemin üzerine koyu bantlar, geniş kırmızı bantlar,
+     ince krem / adaçayı yeşili / pembe çizgiler ve hafif dokuma (twill) tonu.
+     Tek bir sınıfla herhangi bir yüzeye uygulanabilir. */
+  .plaid {
+    --plaid-base: #3d0a12;
+    --plaid-red: 128 24 42;
+    --plaid-deep: 16 3 6;
+    --plaid-cream: 232 220 200;
+    --plaid-green: 86 122 98;
+    --plaid-pink: 247 196 212;
+    background-color: var(--plaid-base);
+    background-image:
+      repeating-linear-gradient(45deg, rgb(10 2 4 / 0.16) 0 2px, transparent 2px 8px),
+      repeating-linear-gradient(
+        0deg,
+        rgb(var(--plaid-deep) / 0.72) 0 18px,
+        transparent 18px 24px,
+        rgb(var(--plaid-red) / 0.6) 24px 50px,
+        transparent 50px 58px,
+        rgb(var(--plaid-deep) / 0.85) 58px 62px,
+        transparent 62px 70px,
+        rgb(var(--plaid-green) / 0.6) 70px 72px,
+        transparent 72px 78px,
+        rgb(var(--plaid-cream) / 0.62) 78px 79.5px,
+        transparent 79.5px 86px,
+        rgb(var(--plaid-pink) / 0.6) 86px 88px,
+        transparent 88px 94px,
+        rgb(var(--plaid-red) / 0.42) 94px 118px,
+        transparent 118px 126px,
+        rgb(var(--plaid-deep) / 0.85) 126px 129px,
+        transparent 129px 140px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgb(var(--plaid-deep) / 0.72) 0 18px,
+        transparent 18px 24px,
+        rgb(var(--plaid-red) / 0.6) 24px 50px,
+        transparent 50px 58px,
+        rgb(var(--plaid-deep) / 0.85) 58px 62px,
+        transparent 62px 70px,
+        rgb(var(--plaid-green) / 0.6) 70px 72px,
+        transparent 72px 78px,
+        rgb(var(--plaid-cream) / 0.62) 78px 79.5px,
+        transparent 79.5px 86px,
+        rgb(var(--plaid-pink) / 0.6) 86px 88px,
+        transparent 88px 94px,
+        rgb(var(--plaid-red) / 0.42) 94px 118px,
+        transparent 118px 126px,
+        rgb(var(--plaid-deep) / 0.85) 126px 129px,
+        transparent 129px 140px
+      );
+  }
+
+  /* Krem kâğıt yüzeyi: hafif grain dokusu */
+  .paper {
+    background-color: var(--color-cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    color: var(--color-maroon-950);
+  }
+
+  /* Koyu yüzeylerde ince grain katmanı (aria-hidden bir overlay ile kullanın) */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: 0.07;
+    mix-blend-mode: screen;
+  }
+
+  /* Yarı saydam kâğıt bant */
+  .tape {
+    display: block;
+    height: 1.5rem;
+    width: 6.5rem;
+    background-color: rgb(244 235 221 / 0.72);
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(255 255 255 / 0.18) 0 2px,
+      transparent 2px 6px
+    );
+    box-shadow: 0 2px 6px rgb(8 1 3 / 0.35);
+    clip-path: polygon(0 10%, 3% 0, 97% 5%, 100% 0, 99% 92%, 96% 100%, 4% 96%, 0 100%, 1% 50%);
+    opacity: 0.92;
+  }
+
+  .tape-pink {
+    background-color: rgb(247 196 212 / 0.78);
+  }
+
+  /* Yaldızlı çerçeve (QuoteFrame "framed" varyantı) */
+  .gilded-frame {
+    padding: 0.85rem;
+    border-radius: 4px;
+    background: linear-gradient(
+      135deg,
+      #f0d089 0%,
+      #b98a3e 22%,
+      #f6dfa4 40%,
+      #8a6528 58%,
+      #e6c47c 78%,
+      #9c7433 100%
+    );
+    box-shadow:
+      inset 0 0 0 2px rgb(61 36 8 / 0.75),
+      inset 0 0 0 6px rgb(246 223 164 / 0.55),
+      inset 0 0 0 8px rgb(61 36 8 / 0.6),
+      0 22px 48px -22px rgb(8 1 3 / 0.9);
+  }
+
+  @media (min-width: 640px) {
+    .gilded-frame {
+      padding: 1.1rem;
+    }
+  }
+
+  /* Küçük büyük harf üst etiket */
+  .eyebrow {
+    font-family: var(--font-serif);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--color-pink-300);
+  }
+
+  /* Butonlar */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid transparent;
+    padding: 0.8rem 1.4rem;
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn-pink {
+    background-color: var(--color-pink-300);
+    color: var(--color-maroon-950);
+    box-shadow: 0 4px 0 0 var(--color-maroon-700);
+  }
+
+  .btn-pink:hover {
+    background-color: var(--color-pink-200);
+  }
+
+  .btn-outline {
+    border-color: rgb(247 196 212 / 0.55);
+    background-color: transparent;
+    color: var(--color-pink-200);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-pink-200);
+    background-color: rgb(247 196 212 / 0.1);
+    color: var(--color-pink-100);
+  }
+
+  /* Klavyeyle ilk odaklanan öğe: içeriğe geç bağlantısı */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-250%);
+    background-color: var(--color-pink-300);
+    color: var(--color-maroon-950);
+    padding: 0.7rem 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: transform 160ms ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* Pembe piksel başlıklar için hafif neon parıltı */
+  .text-glow-pink {
+    text-shadow:
+      0 0 18px rgb(247 196 212 / 0.45),
+      0 2px 0 rgb(26 3 6 / 0.9);
+  }
+}

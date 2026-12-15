@@ -1,0 +1,143 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { OrnamentRule } from "@/components/decorations";
+import {
+  ArchiveIssueCard,
+  CurrentIssueFeature,
+} from "@/components/issue-showcase";
+import { PixelHeading } from "@/components/pixel-heading";
+import { PlaidSection } from "@/components/plaid-section";
+import { archiveIssues, currentIssue, issues } from "@/content/issues";
+
+export const metadata: Metadata = {
+  title: "Dergi",
+  description:
+    "TWEED’in güncel sayısı, geçmiş sayıları ve PDF yayınları: öğrencilerin yazılarından ve tasarımlarından oluşan editoryal sayılar.",
+};
+
+export default function DergiPage() {
+  return (
+    <>
+      {/* Giriş */}
+      <PlaidSection
+        shade="soft"
+        aria-labelledby="dergi-baslik"
+        className="border-b border-maroon-950/60"
+      >
+        <div className="max-w-3xl">
+          <p className="eyebrow">TWEED yayınları</p>
+          <PixelHeading
+            as="h1"
+            id="dergi-baslik"
+            size="xl"
+            accent="sayı sayı dokundu"
+            className="mt-5"
+          >
+            Dergi
+          </PixelHeading>
+          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-cream-dim sm:text-xl">
+            TWEED’in her sayısı bir tema etrafında buluşan yazılar, söyleşiler ve görsel
+            denemelerden oluşur. Güncel sayıya buradan göz atabilir, geçmiş sayıları arşivde
+            bulabilirsin.
+          </p>
+          <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-cream-dim/80">
+            Sayı numaraları, başlıklar ve yayın takvimi editoryal ekiple birlikte güncellenir;
+            PDF’ler yayına hazır oldukça ilgili sayının yanında yerini alır.
+          </p>
+        </div>
+      </PlaidSection>
+
+      {/* Güncel sayı */}
+      <section
+        aria-labelledby="guncel-sayi-baslik"
+        className="relative isolate overflow-hidden bg-maroon-900"
+      >
+        <span
+          aria-hidden="true"
+          className="grain pointer-events-none absolute inset-0 -z-10"
+        />
+        <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+          <CurrentIssueFeature issue={currentIssue} />
+        </div>
+      </section>
+
+      {/* Arşiv */}
+      <section
+        id="arsiv"
+        aria-labelledby="arsiv-baslik"
+        className="relative isolate scroll-mt-24 overflow-hidden border-t border-pink-300/10 bg-maroon-950"
+      >
+        <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="eyebrow">Arşiv</p>
+              <PixelHeading
+                as="h2"
+                id="arsiv-baslik"
+                size="lg"
+                accent="geçmiş sayılar"
+                className="mt-4"
+              >
+                The Archive
+              </PixelHeading>
+              <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-cream-dim">
+                {archiveIssues.length > 0
+                  ? "Önceki sayılar burada birikiyor. Her sayının kapağına ve tanıtımına göz atabilir, PDF’i yayındaysa açabilirsin."
+                  : "İlk sayının ardından geçmiş sayılar burada birikmeye başlayacak."}
+              </p>
+            </div>
+            <p className="text-sm tracking-[0.06em] text-cream-dim/75">
+              {issues.length} sayı · {archiveIssues.length} arşivde
+            </p>
+          </div>
+
+          {archiveIssues.length > 0 ? (
+            <div className="mt-12 grid gap-14 sm:grid-cols-2 sm:gap-10 lg:gap-14">
+              {archiveIssues.map((issue, index) => (
+                <ArchiveIssueCard key={issue.id} issue={issue} index={index} />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-10 max-w-xl border border-dashed border-pink-300/35 px-5 py-6 text-[1.05rem] leading-relaxed text-cream-dim">
+              Arşiv henüz boş. Güncel sayı yukarıda; yeni sayılar eklendikçe burada listelenecek.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <PlaidSection
+        shade="strong"
+        aria-labelledby="dergi-cta-baslik"
+        className="border-t border-maroon-950/60"
+      >
+        <div className="mx-auto max-w-2xl text-center">
+          <OrnamentRule className="mx-auto flex w-full justify-center" />
+          <p className="eyebrow mt-6">Bir sonraki sayı</p>
+          <PixelHeading
+            as="h2"
+            id="dergi-cta-baslik"
+            size="lg"
+            align="center"
+            accent="senin ipliğinle"
+            className="mt-4"
+          >
+            Sayfada yer al
+          </PixelHeading>
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-cream-dim">
+            Yazın, çizimin ya da tasarımınla bir sonraki sayıda olmak ister misin? Başvur
+            sayfasından ekibe katıl ya da tasarımını topluluk vitrinine gönder.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link href="/basvuru" className="btn btn-pink">
+              Başvur
+            </Link>
+            <Link href="/tasarimlar" className="btn btn-outline">
+              Tasarımlara göz at
+            </Link>
+          </div>
+        </div>
+      </PlaidSection>
+    </>
+  );
+}
