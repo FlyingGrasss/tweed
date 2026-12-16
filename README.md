@@ -23,7 +23,7 @@ pnpm lint       # ESLint
 
 | Konu | Dosya | Durum |
 | --- | --- | --- |
-| Alan adı (`metadataBase`, OG URL’leri) | `src/app/layout.tsx` | `NEXT_PUBLIC_SITE_URL` yoksa Vercel üretim alan adı; özel alan adı henüz netleşmedi |
+| Alan adı (`metadataBase`, OG URL’leri) | `src/app/layout.tsx` | Canlı: `https://tweed.balogrenci.org` (`NEXT_PUBLIC_SITE_URL` Vercel production’da ayarlı) |
 | İletişim | `src/content/site.ts`, `src/content/weavers.ts` | `tweedmagazinee@gmail.com`, `@tweedmagazine`, kurucular `@ygamue` ve `@metetopraklii` |
 | Başvuru formu | `src/content/site.ts` → `googleFormUrl` | `""` — sorular ve link bekleniyor |
 | Tasarım gönderim formu | `src/content/site.ts` → `designFormUrl` | `""` — ayrı form henüz başlanmadı |
@@ -33,8 +33,9 @@ pnpm lint       # ESLint
 | Moodboard alıntısı atfı | `src/content/quotes.ts` | Üçüncü alıntı Yağmur Kepenek’e atfedildi |
 
 Moodboard görseli: `public/media/moodboard.jpg`.
-Çekirdek site için ortam değişkeni gerekmez; Pano için yalnızca `DATABASE_URL`
-gerekir, bkz. `.env.example` ve aşağıdaki bölüm.
+Çekirdek site için zorunlu ortam değişkeni yoktur; opsiyonel `NEXT_PUBLIC_SITE_URL`
+kanonik/OG adresini belirler (Vercel production’da `https://tweed.balogrenci.org`).
+Pano için `DATABASE_URL` gerekir, bkz. `.env.example` ve aşağıdaki bölüm.
 
 ## Sayfalar
 

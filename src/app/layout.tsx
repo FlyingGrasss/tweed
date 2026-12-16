@@ -32,12 +32,12 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-// Üretim adresi: NEXT_PUBLIC_SITE_URL → Vercel'in üretim alan adı → yer tutucu.
+// Üretim adresi: NEXT_PUBLIC_SITE_URL → Vercel'in üretim alan adı → canlı alan adı.
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://tweed.example");
+    : "https://tweed.balogrenci.org");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
