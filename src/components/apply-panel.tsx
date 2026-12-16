@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isApplicationFormOpen, siteConfig } from "@/content/site";
+import { isApplicationFormOpen, isDesignFormOpen, siteConfig } from "@/content/site";
 import { SocialLinkList } from "./contact-cards";
 import { OrnamentRule, Sparkle } from "./decorations";
 import { PixelHeading } from "./pixel-heading";
@@ -169,8 +169,8 @@ export function ApplicationPanel() {
  * Form açıksa Google Form bağlantısı, kapalıysa Instagram DM yönlendirmesi gösterir.
  */
 export function DesignSubmissionPanel() {
-  const formOpen = isApplicationFormOpen();
-  const formUrl = siteConfig.googleFormUrl.trim();
+  const formOpen = isDesignFormOpen();
+  const formUrl = siteConfig.designFormUrl.trim();
   const instagramSocials = siteConfig.socials.filter((social) => social.kind === "instagram");
   const interimSocials = instagramSocials.length > 0 ? instagramSocials : siteConfig.socials;
 

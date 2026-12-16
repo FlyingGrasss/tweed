@@ -2,8 +2,7 @@
  * Site geneli yapılandırma — tek doğruluk kaynağı.
  *
  * İçerik ekibi bu dosyayı düzenleyerek site genelindeki adları, bağlantıları
- * ve iletişim bilgilerini güncelleyebilir. `TODO` işaretli alanlar geçici
- * yer tutucudur; gerçek değerlerle değiştirilmelidir.
+ * ve iletişim bilgilerini güncelleyebilir.
  */
 
 /** Üst menüdeki ve alt bilgideki gezinme bağlantıları. */
@@ -18,7 +17,7 @@ export type SocialKind = "instagram" | "email" | "other";
 export interface SocialLink {
   kind: SocialKind;
   label: string;
-  /** Kullanıcıya görünen değer: "@yyamuoe", e-posta adresi vb. */
+  /** Kullanıcıya görünen değer: "@tweedmagazine", e-posta adresi vb. */
   handle: string;
   url: string;
 }
@@ -35,6 +34,11 @@ export interface SiteConfig {
    * Boş bırakılırsa site "Başvuru formu çok yakında" durumunu gösterir.
    */
   googleFormUrl: string;
+  /**
+   * Tasarım gönderim formu bağlantısı (başvurudan ayrı Google Form).
+   * Boş bırakılırsa site "Form yakında" durumunu ve Instagram DM yönlendirmesini gösterir.
+   */
+  designFormUrl: string;
   socials: SocialLink[];
   nav: NavLink[];
 }
@@ -44,18 +48,24 @@ export const siteConfig: SiteConfig = {
   tagline: "Öğrencilerin dokuduğu editoryal dergi",
   description:
     "TWEED; Yağmur Kepenek ve Mete Topraklı’nın kurduğu, öğrencilerin yazılarını, tasarımlarını ve fikirlerini bir araya getiren bağımsız editoryal dergi ve topluluktur.",
-  // TODO: Gerçek e-posta adresiyle değiştirin (şu an bilinçli bir yer tutucu).
-  email: "merhaba@tweed.example",
-  // TODO: Google Form hazır olduğunda bağlantıyı buraya ekleyin.
+  email: "tweedmagazinee@gmail.com",
+  // Başvuru Google Form'u hazır olduğunda bağlantıyı buraya ekleyin.
   // Boş dize: "/basvuru" sayfası "form yakında" durumunu gösterir.
   googleFormUrl: "",
+  // Tasarım gönderimi için ayrı form hazır olduğunda bağlantıyı buraya ekleyin.
+  designFormUrl: "",
   socials: [
-    // TODO: Hesaplar netleşince bağlantıları doğrulayın.
+    {
+      kind: "instagram",
+      label: "Instagram — TWEED",
+      handle: "@tweedmagazine",
+      url: "https://www.instagram.com/tweedmagazine/",
+    },
     {
       kind: "instagram",
       label: "Instagram — Yağmur",
-      handle: "@yyamuoe",
-      url: "https://www.instagram.com/yyamuoe/",
+      handle: "@ygamue",
+      url: "https://www.instagram.com/ygamue/",
     },
     {
       kind: "instagram",
@@ -66,8 +76,8 @@ export const siteConfig: SiteConfig = {
     {
       kind: "email",
       label: "E-posta",
-      handle: "merhaba@tweed.example",
-      url: "mailto:merhaba@tweed.example",
+      handle: "tweedmagazinee@gmail.com",
+      url: "mailto:tweedmagazinee@gmail.com",
     },
   ],
   nav: [
@@ -87,4 +97,9 @@ export const siteConfig: SiteConfig = {
  */
 export function isApplicationFormOpen(config: Pick<SiteConfig, "googleFormUrl"> = siteConfig): boolean {
   return config.googleFormUrl.trim().length > 0;
+}
+
+/** Tasarım gönderim formu yayında mı? */
+export function isDesignFormOpen(config: Pick<SiteConfig, "designFormUrl"> = siteConfig): boolean {
+  return config.designFormUrl.trim().length > 0;
 }

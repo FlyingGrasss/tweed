@@ -7,7 +7,7 @@ export interface PhotoCardProps {
   src?: string;
   /** Fotoğrafın alternatif metni (görsel içerikli değilse kartı tarif eder). */
   alt: string;
-  /** Polaroid altındaki el yazısı başlık; örn. "@yyamuoe". */
+  /** Polaroid altındaki el yazısı başlık; örn. "@tweedmagazine". */
   caption: string;
   /** İkincil küçük başlık; örn. kişi adı. */
   subcaption?: string;

@@ -182,54 +182,97 @@ export default function HomePage() {
         aria-labelledby="guncel-sayi-baslik"
         className="border-y border-maroon-950/60"
       >
-        <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <Link
-            href="/dergi"
-            aria-label={`${currentIssue.numberLabel}: ${currentIssue.title} — dergi sayfasına git`}
-            className="group relative mx-auto block w-full max-w-[260px] sm:max-w-[300px]"
-          >
-            <Tape className="absolute -top-3 left-8 z-10 -rotate-6" />
-            <div className="rotate-[-2deg] shadow-tile transition-transform duration-300 ease-out group-hover:rotate-0 motion-reduce:transition-none">
-              <CoverArt variant={currentIssue.coverVariant} decorative />
-            </div>
-          </Link>
-
-          <div>
-            <p className="eyebrow">Güncel sayı · {currentIssue.season}</p>
-            <PixelHeading
-              as="h2"
-              id="guncel-sayi-baslik"
-              size="xl"
-              accent={currentIssue.title}
-              className="mt-4"
+        {currentIssue ? (
+          <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <Link
+              href="/dergi"
+              aria-label={`${currentIssue.numberLabel}: ${currentIssue.title} — dergi sayfasına git`}
+              className="group relative mx-auto block w-full max-w-[260px] sm:max-w-[300px]"
             >
-              {currentIssue.numberLabel}
-            </PixelHeading>
+              <Tape className="absolute -top-3 left-8 z-10 -rotate-6" />
+              <div className="rotate-[-2deg] shadow-tile transition-transform duration-300 ease-out group-hover:rotate-0 motion-reduce:transition-none">
+                <CoverArt variant={currentIssue.coverVariant} decorative />
+              </div>
+            </Link>
 
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="text-[0.68rem] font-semibold tracking-[0.2em] text-pink-300/80 uppercase">
-                Yayın tarihi
-              </span>
-              <DateStamp date={currentIssue.date} size="md" />
-            </p>
+            <div>
+              <p className="eyebrow">Güncel sayı · {currentIssue.season}</p>
+              <PixelHeading
+                as="h2"
+                id="guncel-sayi-baslik"
+                size="xl"
+                accent={currentIssue.title}
+                className="mt-4"
+              >
+                {currentIssue.numberLabel}
+              </PixelHeading>
 
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
-              {currentIssue.teaser}
-            </p>
+              <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="text-[0.68rem] font-semibold tracking-[0.2em] text-pink-300/80 uppercase">
+                  Yayın tarihi
+                </span>
+                <DateStamp date={currentIssue.date} size="md" />
+              </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link href="/dergi" className="btn btn-pink">
-                Sayıya göz at
-              </Link>
-              <Link href="/dergi#arsiv" className={TEXT_LINK_CLASS}>
-                {archiveIssues.length > 0
-                  ? `Arşivde ${archiveIssues.length} sayı`
-                  : "Arşive göz at"}
-                <span aria-hidden="true"> →</span>
-              </Link>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
+                {currentIssue.teaser}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Link href="/dergi" className="btn btn-pink">
+                  Sayıya göz at
+                </Link>
+                <Link href="/dergi#arsiv" className={TEXT_LINK_CLASS}>
+                  {archiveIssues.length > 0
+                    ? `Arşivde ${archiveIssues.length} sayı`
+                    : "Arşive göz at"}
+                  <span aria-hidden="true"> →</span>
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+            <Link
+              href="/dergi"
+              aria-label="Dergi sayfasına git — ilk sayı hazırlanıyor"
+              className="group relative mx-auto block w-full max-w-[260px] sm:max-w-[300px]"
+            >
+              <Tape className="absolute -top-3 left-8 z-10 -rotate-6" />
+              <div className="rotate-[-2deg] shadow-tile transition-transform duration-300 ease-out group-hover:rotate-0 motion-reduce:transition-none">
+                <CoverArt variant="what-is-tweed" decorative />
+              </div>
+            </Link>
+
+            <div>
+              <p className="eyebrow">Güncel sayı · çok yakında</p>
+              <PixelHeading
+                as="h2"
+                id="guncel-sayi-baslik"
+                size="xl"
+                accent="ilk sayı yolda"
+                className="mt-4"
+              >
+                Sayı 01
+              </PixelHeading>
+
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
+                TWEED’in ilk sayısı hazırlanıyor. Sayı adı, kapağı ve PDF’i yayına hazır olduğunda
+                burada yerini alacak.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Link href="/dergi" className="btn btn-pink">
+                  Dergi sayfasını aç
+                </Link>
+                <Link href="/basvuru" className={TEXT_LINK_CLASS}>
+                  Ekibe katıl
+                  <span aria-hidden="true"> →</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
       </PlaidSection>
 
       {/* 4 · Latest designs */}

@@ -32,54 +32,11 @@ export interface Issue {
   status: IssueStatus;
 }
 
-export const issues: Issue[] = [
-  {
-    id: "issue-01",
-    slug: "sayi-01",
-    number: 1,
-    numberLabel: "Sayı 01",
-    // TODO: Sayı adları ve tanıtım metinleri yer tutucudur.
-    title: "İlk İplik",
-    season: "İlkbahar 2026",
-    date: "2026-04-15",
-    teaser:
-      "TWEED’in açılış sayısı: “What is TWEED?” sorusuyla başlayan, öğrencilerin sesini ve tasarımını tanıştıran ilk derleme.",
-    coverVariant: "what-is-tweed",
-    pdfUrl: "",
-    status: "current",
-  },
-  {
-    id: "issue-02",
-    slug: "sayi-02",
-    number: 2,
-    numberLabel: "Sayı 02",
-    title: "Kırmızı Çizgi",
-    season: "Güz 2026",
-    date: "2026-10-20",
-    teaser:
-      "Tartan desenin izinde; sınırlar, aidiyet ve gençliğin kendi çizgisini çizmesi üzerine yazılar ve görsel denemeler.",
-    coverVariant: "frame",
-    pdfUrl: "",
-    status: "archive",
-  },
-  {
-    id: "issue-03",
-    slug: "sayi-03",
-    number: 3,
-    numberLabel: "Sayı 03",
-    title: "Gece Dikişi",
-    season: "Kış 2026",
-    date: "2026-12-12",
-    teaser:
-      "Işıkların söndüğü saatlerde yazılanlar: gece yarısı notları, karanlıkta parlayan pembe piksel denemeleri.",
-    coverVariant: "tartan",
-    pdfUrl: "",
-    status: "archive",
-  },
-];
+/** Henüz yayınlanmış sayı yok; ilk sayı bilgileri gelince buraya ekleyin. */
+export const issues: Issue[] = [];
 
-/** Güncel sayı (status === "current") — bulunamazsa ilk sayı. */
-export const currentIssue: Issue = issues.find((issue) => issue.status === "current") ?? issues[0];
+/** Güncel sayı (status === "current") — bulunamazsa ilk sayı, o da yoksa undefined. */
+export const currentIssue: Issue | undefined = issues.find((issue) => issue.status === "current") ?? issues[0];
 
 /** Arşiv sayıları (güncel olmayanlar). */
 export const archiveIssues: Issue[] = issues.filter((issue) => issue.status === "archive");

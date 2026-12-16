@@ -31,8 +31,8 @@ export const weavers: Weaver[] = [
   {
     id: "yagmur-kepenek",
     name: "Yağmur Kepenek",
-    handle: "@yyamuoe",
-    instagramUrl: "https://www.instagram.com/yyamuoe/",
+    handle: "@ygamue",
+    instagramUrl: "https://www.instagram.com/ygamue/",
     role: "Kurucu & Editör",
     // TODO: Gerçek biyografiyle değiştirin.
     bio: "TWEED’in kelimelerini dokuyan editör. Yazıları, röportajları ve sayıların içeriğini bir araya getiriyor.",

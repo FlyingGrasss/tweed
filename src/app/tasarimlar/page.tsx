@@ -40,10 +40,22 @@ export default function TasarimlarPage() {
           </div>
           <div>
             <p className="text-[1.02rem] leading-relaxed text-cream-dim/85">
-              Vitrinde şu an{" "}
-              <strong className="font-semibold text-pink-100">{designs.length} tasarım</strong> var.
-              Sen de kendi işini eklemek istersen sayfanın altındaki “Tasarımını gönder” bölümüne
-              göz at.
+              {designs.length > 0 ? (
+                <>
+                  Vitrinde şu an{" "}
+                  <strong className="font-semibold text-pink-100">
+                    {designs.length} tasarım
+                  </strong>{" "}
+                  var. Sen de kendi işini eklemek istersen sayfanın altındaki “Tasarımını gönder”
+                  bölümüne göz at.
+                </>
+              ) : (
+                <>
+                  Vitrin şu an boş. İlk topluluk tasarımları çok yakında burada olacak; sen de
+                  kendi işini eklemek istersen sayfanın altındaki “Tasarımını gönder” bölümüne göz
+                  at.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -69,9 +81,11 @@ export default function TasarimlarPage() {
                 Vitrindeki işler
               </h2>
             </div>
-            <p className="max-w-xs text-sm leading-relaxed text-cream-dim/75 sm:text-right">
-              {designs.length} topluluk tasarımı — her biri kendi kâğıdında, kendi notuyla.
-            </p>
+            {designs.length > 0 ? (
+              <p className="max-w-xs text-sm leading-relaxed text-cream-dim/75 sm:text-right">
+                {designs.length} topluluk tasarımı — her biri kendi kâğıdında, kendi notuyla.
+              </p>
+            ) : null}
           </div>
 
           {designs.length > 0 ? (

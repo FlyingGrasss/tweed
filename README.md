@@ -19,18 +19,18 @@ pnpm typecheck  # tsc --noEmit
 pnpm lint       # ESLint
 ```
 
-## Değiştirilmesi gereken yer tutucular
+## Bekleyen içerikler
 
-| Konu | Dosya | Şu anki yer tutucu |
+| Konu | Dosya | Durum |
 | --- | --- | --- |
-| Alan adı (`metadataBase`, OG URL’leri) | `src/app/layout.tsx` | `https://tweed.example` |
-| E-posta adresi | `src/content/site.ts` | `merhaba@tweed.example` |
-| Başvuru formu | `src/content/site.ts` → `googleFormUrl` | `""` (form çok yakında durumu) |
-| Instagram bağlantıları | `src/content/site.ts`, `src/content/weavers.ts` | `@yyamuoe`, `@metetopraklii` |
+| Alan adı (`metadataBase`, OG URL’leri) | `src/app/layout.tsx` | `NEXT_PUBLIC_SITE_URL` yoksa Vercel üretim alan adı; özel alan adı henüz netleşmedi |
+| İletişim | `src/content/site.ts`, `src/content/weavers.ts` | `tweedmagazinee@gmail.com`, `@tweedmagazine`, kurucular `@ygamue` ve `@metetopraklii` |
+| Başvuru formu | `src/content/site.ts` → `googleFormUrl` | `""` — sorular ve link bekleniyor |
+| Tasarım gönderim formu | `src/content/site.ts` → `designFormUrl` | `""` — ayrı form henüz başlanmadı |
 | Kurucu biyografileri / fotoğrafları | `src/content/weavers.ts` | kısa yer tutucu metinler, `photoSrc: ""` |
-| Dergi sayıları ve PDF’ler | `src/content/issues.ts` | “İlk İplik”, “Kırmızı Çizgi”, “Gece Dikişi”; `pdfUrl: ""` |
-| Topluluk tasarımları | `src/content/designs.ts` | 8 yer tutucu başvuru |
-| Moodboard alıntısı atfı | `src/content/quotes.ts` | üçüncü alıntı “TWEED” olarak atfedildi |
+| Dergi sayıları ve PDF’ler | `src/content/issues.ts` | Henüz sayı yok; ilk sayı bilgileri bekleniyor |
+| Topluluk tasarımları | `src/content/designs.ts` | Henüz başvuru yok; ilk işler bekleniyor |
+| Moodboard alıntısı atfı | `src/content/quotes.ts` | Üçüncü alıntı Yağmur Kepenek’e atfedildi |
 
 Moodboard görseli: `public/media/moodboard.jpg`.
 Çekirdek site için ortam değişkeni gerekmez; Pano için yalnızca `DATABASE_URL`

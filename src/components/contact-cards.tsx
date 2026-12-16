@@ -68,7 +68,13 @@ export interface ContactCardsProps {
  */
 export function ContactCards({ socials, className }: ContactCardsProps) {
   return (
-    <ul className={cn("grid gap-9 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3 lg:gap-7", className)}>
+    <ul
+      className={cn(
+        "grid gap-9 sm:grid-cols-2 sm:gap-8",
+        socials.length === 3 && "lg:grid-cols-3 lg:gap-7",
+        className,
+      )}
+    >
       {socials.map((social, index) => {
         const external = isExternalSocial(social);
         const tiltClass =

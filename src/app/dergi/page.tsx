@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OrnamentRule } from "@/components/decorations";
+import { CoverArt } from "@/components/cover-art";
+import { OrnamentRule, Tape } from "@/components/decorations";
 import {
   ArchiveIssueCard,
   CurrentIssueFeature,
@@ -37,12 +38,12 @@ export default function DergiPage() {
           </PixelHeading>
           <p className="mt-7 max-w-2xl text-lg leading-relaxed text-cream-dim sm:text-xl">
             TWEED’in her sayısı bir tema etrafında buluşan yazılar, söyleşiler ve görsel
-            denemelerden oluşur. Güncel sayıya buradan göz atabilir, geçmiş sayıları arşivde
-            bulabilirsin.
+            denemelerden oluşur. İlk sayı yayına hazır olduğunda burada yerini alacak; sonraki
+            sayılar da arşivde birikecek.
           </p>
           <p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-cream-dim/80">
-            Sayı numaraları, başlıklar ve yayın takvimi editoryal ekiple birlikte güncellenir;
-            PDF’ler yayına hazır oldukça ilgili sayının yanında yerini alır.
+            Sayı adları, kapaklar ve yayın takvimi editoryal ekiple birlikte netleşiyor; PDF’ler
+            yayına hazır oldukça ilgili sayının yanında yer alacak.
           </p>
         </div>
       </PlaidSection>
@@ -57,7 +58,34 @@ export default function DergiPage() {
           className="grain pointer-events-none absolute inset-0 -z-10"
         />
         <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-          <CurrentIssueFeature issue={currentIssue} />
+          {currentIssue ? (
+            <CurrentIssueFeature issue={currentIssue} />
+          ) : (
+            <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              <div className="relative mx-auto w-full max-w-[260px] sm:max-w-[300px]">
+                <Tape className="absolute -top-3 left-8 z-10 -rotate-6" />
+                <div className="-rotate-2 shadow-tile">
+                  <CoverArt variant="what-is-tweed" decorative />
+                </div>
+              </div>
+              <div>
+                <p className="eyebrow">Güncel sayı · çok yakında</p>
+                <PixelHeading
+                  as="h2"
+                  id="guncel-sayi-baslik"
+                  size="xl"
+                  accent="ilk sayı yolda"
+                  className="mt-4"
+                >
+                  Sayı 01
+                </PixelHeading>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
+                  TWEED’in ilk sayısı hazırlanıyor. Sayı adı, kapağı ve PDF’i yayına hazır
+                  olduğunda burada yerini alacak.
+                </p>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -87,7 +115,9 @@ export default function DergiPage() {
               </p>
             </div>
             <p className="text-sm tracking-[0.06em] text-cream-dim/75">
-              {issues.length} sayı · {archiveIssues.length} arşivde
+              {issues.length > 0
+                ? `${issues.length} sayı · ${archiveIssues.length} arşivde`
+                : "Henüz yayınlanmış sayı yok"}
             </p>
           </div>
 
@@ -99,7 +129,7 @@ export default function DergiPage() {
             </div>
           ) : (
             <p className="mt-10 max-w-xl border border-dashed border-pink-300/35 px-5 py-6 text-[1.05rem] leading-relaxed text-cream-dim">
-              Arşiv henüz boş. Güncel sayı yukarıda; yeni sayılar eklendikçe burada listelenecek.
+              Arşiv henüz boş. Yeni sayılar yayınlandıkça burada birikecek.
             </p>
           )}
         </div>

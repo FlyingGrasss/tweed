@@ -33,10 +33,9 @@ export const quotes: Quote[] = [
   {
     id: "hukumet-yapay-zeka",
     text: "Hükümet inanır ki, yapay zekanın sanatta yeri yoktur.",
-    // Moodboard'da yaldızlı çerçevenin içinde imzasız yer alır; TWEED editoryal
-    // söylemi olarak "TWEED" atfedildi. TODO: Farklı bir kaynak varsa güncelleyin.
-    attribution: "TWEED",
-    context: "Editoryal",
+    // Yağmur Kepenek'in moodboard için yazdığı kendi cümlesi.
+    attribution: "Yağmur Kepenek",
+    context: "Kurucu",
     variant: "framed",
   },
 ];
