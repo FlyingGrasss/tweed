@@ -192,6 +192,13 @@ function getPool(): Pool | null {
   return pool;
 }
 
+/** `/api/keepalive` için en küçük sorgu; veritabanına ulaşılamazsa hata fırlatır. */
+export async function pingDatabase(): Promise<void> {
+  const pool = getPool();
+  if (!pool) throw new Error("database_unavailable");
+  await pool.query("select 1");
+}
+
 function sanitizeErrorCode(error: unknown): string {
   const code = (error as { code?: unknown } | null)?.code;
   if (typeof code === "string" && SAFE_CODE_PATTERN.test(code)) return code;
