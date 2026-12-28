@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { DesignSubmissionPanel } from "@/components/apply-panel";
 import { DesignsGallery } from "@/components/designs-gallery";
 import { PixelHeading } from "@/components/pixel-heading";
 import { PlaidSection } from "@/components/plaid-section";
 import { designs } from "@/content/designs";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Tasarımlar",
   description:
     "TWEED topluluk vitrini: öğrencilerin gönderdiği kapak denemeleri, illüstrasyonlar, kolajlar, tipografi işleri ve deneysel tasarımlar.",
-};
+  path: "/tasarimlar",
+});
 
 export default function TasarimlarPage() {
   return (

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { CoverArt } from "@/components/cover-art";
 import { OrnamentRule, Tape } from "@/components/decorations";
@@ -9,12 +8,14 @@ import {
 import { PixelHeading } from "@/components/pixel-heading";
 import { PlaidSection } from "@/components/plaid-section";
 import { archiveIssues, currentIssue, issues } from "@/content/issues";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Dergi",
   description:
     "TWEED’in güncel sayısı, geçmiş sayıları ve PDF yayınları: öğrencilerin yazılarından ve tasarımlarından oluşan editoryal sayılar.",
-};
+  path: "/dergi",
+});
 
 export default function DergiPage() {
   return (

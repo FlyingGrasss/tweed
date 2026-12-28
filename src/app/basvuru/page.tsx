@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { ApplicationPanel } from "@/components/apply-panel";
 import { Sparkle, Tape } from "@/components/decorations";
 import { PixelHeading } from "@/components/pixel-heading";
 import { PlaidSection } from "@/components/plaid-section";
 import { cn } from "@/lib/cn";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Başvur",
   description:
     "TWEED ekibine katıl: yazar, çizer, tasarımcı ya da editör olarak başvur; başvuru formu ve DM üzerinden katılım bilgileri.",
-};
+  path: "/basvuru",
+});
 
 const ROLES = [
   {

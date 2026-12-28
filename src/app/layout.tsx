@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Pinyon_Script, Press_Start_2P } from "next/font/goo
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/content/site";
+import { HOME_TITLE, siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 /* --------------------------------------------------------------------------
@@ -32,17 +33,10 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-// Üretim adresi: NEXT_PUBLIC_SITE_URL → Vercel'in üretim alan adı → canlı alan adı.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://tweed.balogrenci.org");
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "TWEED — What is TWEED?",
+    default: HOME_TITLE,
     template: "%s — TWEED",
   },
   description: siteConfig.description,
@@ -57,27 +51,6 @@ export const metadata: Metadata = {
     "Yağmur Kepenek",
     "Mete Topraklı",
   ],
-  openGraph: {
-    type: "website",
-    locale: "tr_TR",
-    siteName: siteConfig.name,
-    title: "TWEED — What is TWEED?",
-    description: siteConfig.description,
-    images: [
-      {
-        url: "/media/moodboard.jpg",
-        width: 1170,
-        height: 1542,
-        alt: "TWEED moodboard: bordo tartan zemin, pembe piksel yazılar ve fotoğraf kartları",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TWEED — What is TWEED?",
-    description: siteConfig.description,
-    images: ["/media/moodboard.jpg"],
-  },
 };
 
 export const viewport: Viewport = {

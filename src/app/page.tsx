@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CoverArt } from "@/components/cover-art";
@@ -15,11 +14,9 @@ import { quotes } from "@/content/quotes";
 import { isApplicationFormOpen, siteConfig } from "@/content/site";
 import { weavers } from "@/content/weavers";
 import { cn } from "@/lib/cn";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: { absolute: "TWEED — What is TWEED?" },
-  description: siteConfig.description,
-};
+export const metadata = pageMetadata({ description: siteConfig.description, path: "/" });
 
 const TEXT_LINK_CLASS =
   "text-[0.8rem] font-bold tracking-[0.16em] text-pink-200 uppercase underline decoration-pink-300/40 underline-offset-[6px] transition-colors hover:text-pink-100 hover:decoration-pink-200";

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { NoteBoard } from "@/components/note-board";
 import { formatNoteDate } from "@/components/note-card";
 import type { NoteWallItem } from "@/components/note-card";
@@ -6,13 +5,14 @@ import { OrnamentRule } from "@/components/decorations";
 import { PixelHeading } from "@/components/pixel-heading";
 import { PlaidSection } from "@/components/plaid-section";
 import { getBoardNotes } from "@/lib/notes";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Pano",
   description:
     "TWEED topluluk panosu: kısa bir not bırak, başkalarının panoya astığı notlara göz at.",
-  alternates: { canonical: "/pano" },
-};
+  path: "/pano",
+});
 
 /**
  * /pano — topluluk panosu.

@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactCards } from "@/components/contact-cards";
 import { OrnamentRule } from "@/components/decorations";
 import { PixelHeading } from "@/components/pixel-heading";
 import { PlaidSection } from "@/components/plaid-section";
 import { siteConfig } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Bize Ulaş",
   description:
     "TWEED ekibiyle iletişime geç: Instagram hesapları, e-posta ve iş birlikleri / tasarım gönderimleri hakkında bilgiler.",
-};
+  path: "/iletisim",
+});
 
 const INLINE_LINK_CLASS =
   "font-semibold text-pink-200 underline decoration-pink-300/45 underline-offset-4 transition-colors hover:text-pink-100 hover:decoration-pink-200";
