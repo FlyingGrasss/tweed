@@ -87,7 +87,7 @@ export function ApplicationPanel() {
             <div className="mt-10 overflow-hidden border border-pink-300/25 bg-cream shadow-tile">
               <div aria-hidden="true" className="plaid h-2.5 w-full border-b border-maroon-950/50" />
               <iframe
-                src={formUrl}
+                src={`${formUrl}?embedded=true`}
                 title="TWEED başvuru formu (Google Form)"
                 loading="lazy"
                 className="block min-h-[1050px] w-full border-0 bg-cream sm:min-h-[1150px]"

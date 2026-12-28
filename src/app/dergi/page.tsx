@@ -75,7 +75,6 @@ export default function DergiPage() {
                   as="h2"
                   id="guncel-sayi-baslik"
                   size="xl"
-                  accent="ilk sayı yolda"
                   className="mt-4"
                 >
                   Sayı 01

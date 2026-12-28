@@ -25,12 +25,13 @@ pnpm lint       # ESLint
 | --- | --- | --- |
 | Alan adı (`metadataBase`, OG URL’leri) | `src/lib/metadata.ts` | Canlı: `https://tweedmagazine.org` (`NEXT_PUBLIC_SITE_URL` Vercel production’da ayarlı) |
 | İletişim | `src/content/site.ts`, `src/content/weavers.ts` | `tweedmagazinee@gmail.com`, `@tweedmagazine`, kurucular `@ygamue` ve `@metetopraklii` |
-| Başvuru formu | `src/content/site.ts` → `googleFormUrl` | `""` — sorular ve link bekleniyor |
+| Başvuru formu | `src/content/site.ts` → `googleFormUrl` | Yayında, `/basvuru` sayfasında gömülü |
 | Tasarım gönderim formu | `src/content/site.ts` → `designFormUrl` | `""` — ayrı form henüz başlanmadı |
-| Kurucu biyografileri / fotoğrafları | `src/content/weavers.ts` | kısa yer tutucu metinler, `photoSrc: ""` |
+| Kurucu biyografileri / fotoğrafları | `src/content/weavers.ts` | Yağmur’un fotoğrafları eklendi; Mete’nin fotoğrafları ve gerçek biyografiler bekleniyor |
 | Dergi sayıları ve PDF’ler | `src/content/issues.ts` | Henüz sayı yok; ilk sayı bilgileri bekleniyor |
 | Topluluk tasarımları | `src/content/designs.ts` | Henüz başvuru yok; ilk işler bekleniyor |
-| Moodboard alıntısı atfı | `src/content/quotes.ts` | Üçüncü alıntı Yağmur Kepenek’e atfedildi |
+| Moodboard görseli | `public/media/moodboard.jpg` | Yağmur yeni moodboard gönderecek |
+| İlk sayının kapağı | `src/components/cover-art.tsx` | Mete hazırlayacak; şimdilik çizim kapak |
 
 Moodboard görseli: `public/media/moodboard.jpg`.
 Çekirdek site için zorunlu ortam değişkeni yoktur; opsiyonel `NEXT_PUBLIC_SITE_URL`

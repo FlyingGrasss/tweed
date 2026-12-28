@@ -23,6 +23,8 @@ export interface Weaver {
   photoSrc: string;
   /** Fotoğrafın alternatif metni. */
   photoAlt: string;
+  /** İsteğe bağlı ikinci polaroid (örn. çocukluk fotoğrafı). */
+  secondPhoto?: { src: string; alt: string };
   /** Polaroid kartın eğimi (derece). */
   tilt: number;
 }
@@ -36,8 +38,12 @@ export const weavers: Weaver[] = [
     role: "Kurucu & Editör",
     // TODO: Gerçek biyografiyle değiştirin.
     bio: "TWEED’in kelimelerini dokuyan editör. Yazıları, röportajları ve sayıların içeriğini bir araya getiriyor.",
-    photoSrc: "",
-    photoAlt: "Yağmur Kepenek’in fotoğrafı",
+    photoSrc: "/media/weavers/yagmur.jpg",
+    photoAlt: "Yağmur Kepenek, üzerinde “YMR” yazısı ve kedi çizimi olan bir duvarın önünde",
+    secondPhoto: {
+      src: "/media/weavers/yagmur-cocukluk.jpg",
+      alt: "Yağmur Kepenek’in çocukluk fotoğrafı",
+    },
     tilt: -3,
   },
   {

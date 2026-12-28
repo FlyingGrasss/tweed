@@ -30,12 +30,4 @@ export const quotes: Quote[] = [
     attribution: "George Orwell",
     variant: "plain",
   },
-  {
-    id: "hukumet-yapay-zeka",
-    text: "Hükümet inanır ki, yapay zekanın sanatta yeri yoktur.",
-    // Yağmur Kepenek'in moodboard için yazdığı kendi cümlesi.
-    attribution: "Yağmur Kepenek",
-    context: "Kurucu",
-    variant: "framed",
-  },
 ];

@@ -49,9 +49,9 @@ export const siteConfig: SiteConfig = {
   description:
     "TWEED; Yağmur Kepenek ve Mete Topraklı’nın kurduğu, öğrencilerin yazılarını, tasarımlarını ve fikirlerini bir araya getiren bağımsız editoryal dergi ve topluluktur.",
   email: "tweedmagazinee@gmail.com",
-  // Başvuru Google Form'u hazır olduğunda bağlantıyı buraya ekleyin.
   // Boş dize: "/basvuru" sayfası "form yakında" durumunu gösterir.
-  googleFormUrl: "",
+  googleFormUrl:
+    "https://docs.google.com/forms/d/e/1FAIpQLScb_Q9-NulMWe1IV4IVXzhD8nsPo9ABYygndgevsuM3UJudyg/viewform",
   // Tasarım gönderimi için ayrı form hazır olduğunda bağlantıyı buraya ekleyin.
   designFormUrl: "",
   socials: [

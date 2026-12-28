@@ -11,7 +11,7 @@ import { QuoteFrame } from "@/components/quote-frame";
 import { designs } from "@/content/designs";
 import { archiveIssues, currentIssue } from "@/content/issues";
 import { quotes } from "@/content/quotes";
-import { isApplicationFormOpen, siteConfig } from "@/content/site";
+import { siteConfig } from "@/content/site";
 import { weavers } from "@/content/weavers";
 import { cn } from "@/lib/cn";
 import { pageMetadata } from "@/lib/metadata";
@@ -24,9 +24,7 @@ const TEXT_LINK_CLASS =
 const PANO_NOTE_WORDS = ["selam", "bir öneri", "küçük bir soru"] as const;
 
 export default function HomePage() {
-  const formOpen = isApplicationFormOpen();
   const latestDesigns = [...designs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
-  const framedQuote = quotes.find((quote) => quote.variant === "framed");
   const plainQuotes = quotes.filter((quote) => quote.variant === "plain");
 
   return (
@@ -40,15 +38,11 @@ export default function HomePage() {
         <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div>
             <p className="eyebrow">Öğrenci editoryal dergi &amp; topluluk</p>
-            <PixelHeading as="h1" id="hero-baslik" size="xl" accent="of Tweed" className="mt-5">
+            <PixelHeading as="h1" id="hero-baslik" size="xl" className="mt-5">
               What is TWEED?
             </PixelHeading>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
               {siteConfig.description}
-            </p>
-            <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-cream-dim/85">
-              Yazılar, tasarımlar ve fikirler; hepsi öğrencilerin elinden çıkma, hepsi aynı tartanın
-              iplikleri.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -110,25 +104,18 @@ export default function HomePage() {
         <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <div className="grid gap-12 lg:grid-cols-[0.84fr_1.16fr] lg:items-center lg:gap-16">
             <div>
-              <p className="eyebrow">Kurucular · the Weavers</p>
               <PixelHeading
                 as="h2"
                 id="weavers-baslik"
                 size="lg"
                 accent="of Tweed"
-                className="mt-4"
               >
                 Meet the Weavers
               </PixelHeading>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-cream-dim">
                 TWEED’i iki arkadaş kurdu: kelimeleri dokuyan Yağmur ve görsel dilini kuran Mete.
-                Derginin her sayısı ikisinin ortak masasından çıkıyor.
               </p>
               <OrnamentRule className="mt-7" />
-              <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-cream-dim/80">
-                Bizimle birlikte dokumak isteyen herkese kapımız açık — yazar, çizer, tasarımcı ya
-                da editör.
-              </p>
             </div>
 
             <ul className="grid gap-14 sm:grid-cols-2 sm:gap-8 lg:gap-10">
@@ -149,6 +136,16 @@ export default function HomePage() {
                       tilt={weaver.tilt}
                       clip={index % 2 === 0 ? "right" : "left"}
                     />
+                    {weaver.secondPhoto ? (
+                      <PhotoCard
+                        src={weaver.secondPhoto.src}
+                        alt={weaver.secondPhoto.alt}
+                        caption=""
+                        tilt={-weaver.tilt}
+                        clip={index % 2 === 0 ? "left" : "right"}
+                        className="mt-5"
+                      />
+                    ) : null}
                   </div>
                   <div className="mt-6 max-w-[300px] sm:max-w-none">
                     <p className="eyebrow text-[0.68rem]">{weaver.role}</p>
@@ -247,7 +244,6 @@ export default function HomePage() {
                 as="h2"
                 id="guncel-sayi-baslik"
                 size="xl"
-                accent="ilk sayı yolda"
                 className="mt-4"
               >
                 Sayı 01
@@ -368,34 +364,19 @@ export default function HomePage() {
               </PixelHeading>
             </div>
 
-            <div className="mt-12 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16">
-              {plainQuotes.length > 0 ? (
-                <div className="space-y-10 sm:space-y-12">
-                  {plainQuotes.map((quote, index) => (
-                    <div key={quote.id}>
-                      {index > 0 ? <OrnamentRule className="mb-10" /> : null}
-                      <QuoteFrame
-                        quote={quote.text}
-                        attribution={quote.attribution}
-                        context={quote.context}
-                        variant="plain"
-                        align="left"
-                      />
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-
-              {framedQuote ? (
-                <div className="mx-auto w-full max-w-sm rotate-[1.5deg] transition-transform duration-300 ease-out hover:rotate-0 motion-reduce:transition-none lg:justify-self-end">
+            <div className="mt-12 grid gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
+              {plainQuotes.map((quote, index) => (
+                <div key={quote.id}>
+                  {index > 0 ? <OrnamentRule className="mb-10 lg:hidden" /> : null}
                   <QuoteFrame
-                    quote={framedQuote.text}
-                    attribution={framedQuote.attribution}
-                    context={framedQuote.context}
-                    variant="framed"
+                    quote={quote.text}
+                    attribution={quote.attribution}
+                    context={quote.context}
+                    variant="plain"
+                    align="left"
                   />
                 </div>
-              ) : null}
+              ))}
             </div>
           </div>
         </section>
@@ -479,19 +460,13 @@ export default function HomePage() {
               id="katil-baslik"
               size="xl"
               align="center"
-              accent="birlikte dokuyalım"
               className="mt-5"
             >
               Join the Weavers
             </PixelHeading>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
-              Yazar, çizer, tasarımcı ya da editör — TWEED’in bir sonraki sayısında senin de
-              ipliğin olsun.
-            </p>
-            <p className="mx-auto mt-3 max-w-xl text-[1rem] leading-relaxed text-cream-dim/80">
-              {formOpen
-                ? "Başvuru formu yayında; birkaç dakikada doldur, biz de sana dönelim."
-                : "Başvuru formu çok yakında. O zamana kadar bize Instagram’dan ya da e-postayla ulaşabilirsin."}
+              Yazar, çizer, tasarımcı ya da editör — TWEED’in bir sonraki sayısında sen de
+              yer al.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link href="/basvuru" className="btn btn-pink">
