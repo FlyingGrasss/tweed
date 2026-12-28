@@ -51,7 +51,7 @@ export function SiteFooter() {
                     href={social.url}
                     target={isExternal ? "_blank" : undefined}
                     rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="w-fit font-script text-2xl leading-none text-cream underline decoration-pink-300/40 decoration-1 underline-offset-[6px] transition-colors hover:text-pink-200 hover:decoration-pink-200"
+                    className="w-fit font-serif text-xl leading-snug font-semibold [overflow-wrap:anywhere] text-cream underline decoration-pink-300/40 decoration-1 underline-offset-[6px] transition-colors hover:text-pink-200 hover:decoration-pink-200"
                   >
                     {social.handle}
                     {isExternal ? <span className="sr-only"> (yeni sekmede açılır)</span> : null}

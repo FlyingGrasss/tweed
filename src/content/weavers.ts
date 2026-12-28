@@ -38,8 +38,8 @@ export const weavers: Weaver[] = [
     role: "Kurucu & Editör",
     // TODO: Gerçek biyografiyle değiştirin.
     bio: "TWEED’in kelimelerini dokuyan editör. Yazıları, röportajları ve sayıların içeriğini bir araya getiriyor.",
-    photoSrc: "/media/weavers/yagmur.jpg",
-    photoAlt: "Yağmur Kepenek, üzerinde “YMR” yazısı ve kedi çizimi olan bir duvarın önünde",
+    photoSrc: "/media/weavers/yagmur-cd.jpg",
+    photoAlt: "Yağmur Kepenek, elinde iki albüm CD’siyle yukarıdan çekilmiş bir fotoğrafta",
     secondPhoto: {
       src: "/media/weavers/yagmur-cocukluk.jpg",
       alt: "Yağmur Kepenek’in çocukluk fotoğrafı",
@@ -54,8 +54,8 @@ export const weavers: Weaver[] = [
     role: "Kurucu & Tasarım",
     // TODO: Gerçek biyografiyle değiştirin.
     bio: "TWEED’in görsel dilini kuran tasarımcı. Sayfa düzenleri, kapaklar ve dijital vitrin onun ellerinden çıkıyor.",
-    photoSrc: "",
-    photoAlt: "Mete Topraklı’nın fotoğrafı",
+    photoSrc: "/media/weavers/mete.jpg",
+    photoAlt: "Mete Topraklı’nın portre fotoğrafı",
     tilt: 4,
   },
 ];

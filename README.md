@@ -27,7 +27,7 @@ pnpm lint       # ESLint
 | İletişim | `src/content/site.ts`, `src/content/weavers.ts` | `tweedmagazinee@gmail.com`, `@tweedmagazine`, kurucular `@ygamue` ve `@metetopraklii` |
 | Başvuru formu | `src/content/site.ts` → `googleFormUrl` | Yayında, `/basvuru` sayfasında gömülü |
 | Tasarım gönderim formu | `src/content/site.ts` → `designFormUrl` | `""` — ayrı form henüz başlanmadı |
-| Kurucu biyografileri / fotoğrafları | `src/content/weavers.ts` | Yağmur’un fotoğrafları eklendi; Mete’nin fotoğrafları ve gerçek biyografiler bekleniyor |
+| Kurucu biyografileri / fotoğrafları | `src/content/weavers.ts` | Fotoğraflar eklendi (Mete’ninki moodboard’dan kırpıldı, düşük çözünürlüklü); Mete’nin asıl fotoğrafları ve gerçek biyografiler bekleniyor |
 | Dergi sayıları ve PDF’ler | `src/content/issues.ts` | Henüz sayı yok; ilk sayı bilgileri bekleniyor |
 | Topluluk tasarımları | `src/content/designs.ts` | Henüz başvuru yok; ilk işler bekleniyor |
 | Moodboard görseli | `public/media/moodboard.jpg` | Yağmur yeni moodboard gönderecek |

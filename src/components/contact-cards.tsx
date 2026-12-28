@@ -38,7 +38,7 @@ export function SocialLinkList({ socials, className }: SocialLinkListProps) {
                 <span className="block text-[0.66rem] font-semibold tracking-[0.2em] text-pink-300/85 uppercase">
                   {social.label}
                 </span>
-                <span className="mt-1 block font-script text-[1.65rem] leading-none break-words text-cream transition-colors group-hover:text-pink-200">
+                <span className="mt-1 block font-serif text-xl leading-snug font-semibold break-words text-cream transition-colors group-hover:text-pink-200">
                   {social.handle}
                 </span>
               </span>
@@ -117,7 +117,7 @@ export function ContactCards({ socials, className }: ContactCardsProps) {
               <span className="mt-5 block font-serif text-[1.05rem] leading-snug font-semibold tracking-[0.03em] text-maroon-900">
                 {social.label}
               </span>
-              <span className="mt-1.5 block font-script text-[1.95rem] leading-tight break-words text-maroon-950 [overflow-wrap:anywhere] sm:text-[2.1rem]">
+              <span className="mt-1.5 block font-serif text-[1.4rem] leading-tight font-bold break-words text-maroon-950 [overflow-wrap:anywhere] sm:text-2xl">
                 {social.handle}
               </span>
 
