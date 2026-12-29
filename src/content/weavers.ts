@@ -55,7 +55,11 @@ export const weavers: Weaver[] = [
     // TODO: Gerçek biyografiyle değiştirin.
     bio: "TWEED’in görsel dilini kuran tasarımcı. Sayfa düzenleri, kapaklar ve dijital vitrin onun ellerinden çıkıyor.",
     photoSrc: "/media/weavers/mete.jpg",
-    photoAlt: "Mete Topraklı’nın portre fotoğrafı",
+    photoAlt: "Mete Topraklı’nın boynunda kulaklığıyla yakından çekilmiş fotoğrafı",
+    secondPhoto: {
+      src: "/media/weavers/mete-cocukluk.jpg",
+      alt: "Mete Topraklı’nın piyano başında oturduğu çocukluk fotoğrafı",
+    },
     tilt: 4,
   },
 ];
