@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Başvur",
   description:
-    "TWEED ekibine katıl: yazar, çizer, tasarımcı ya da editör olarak başvur; başvuru formu ve DM üzerinden katılım bilgileri.",
+    "TWEED ekibine katıl: yazar, çizer, kıyafet tasarımcısı ya da editör olarak başvur; başvuru formu ve DM üzerinden katılım bilgileri.",
   path: "/basvuru",
 });
 
@@ -16,7 +16,7 @@ const ROLES = [
   {
     key: "yazar",
     title: "Yazar",
-    note: "Deneme, inceleme, röportaj ya da kısa kurmaca — kendi sesinle yazdığın metinler.",
+    note: "Deneme, inceleme, röportaj ya da kısa kurmaca.",
   },
   {
     key: "cizer",
@@ -25,8 +25,8 @@ const ROLES = [
   },
   {
     key: "tasarimci",
-    title: "Tasarımcı",
-    note: "Sayfa düzeni, kapak, tipografi ve dijital vitrinin görsel dili.",
+    title: "Kıyafet Tasarımcısı",
+    note: "Kıyafet tasarımı, dikiş ve kumaş denemeleri; giyimden ilham veren parçalar.",
   },
   {
     key: "editor",
@@ -56,13 +56,9 @@ export default function BasvuruPage() {
             >
               Başvur
             </PixelHeading>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
-              TWEED tek kişinin değil, birlikte üreten öğrencilerin dergisi. İlk sayıdan beri her
-              yeni iplik bizi biraz daha zenginleştiriyor; seninkini de aramızda görmek isteriz.
-            </p>
-            <p className="mt-4 max-w-xl text-[1.05rem] leading-relaxed text-cream-dim/85">
-              Deneyim şart değil — düzenli üretmeye istekli olmak yeter. Hangi alanda katılmak
-              istediğini seç, gerisini birlikte planlarız.
+            <p className="mt-7 max-w-xl text-[1.05rem] leading-relaxed text-cream-dim/85">
+              Düzenli üretmeye istekli olmak yeter. Hangi alanda katılmak istediğini seç, gerisini
+              birlikte planlarız.
             </p>
           </div>
 
@@ -111,16 +107,9 @@ export default function BasvuruPage() {
         />
         <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <div className="max-w-2xl">
-            <p className="eyebrow">Kimi arıyoruz?</p>
-            <PixelHeading
-              as="h2"
-              id="roller-baslik"
-              size="lg"
-              accent="dört alan, tek ekip"
-              className="mt-4"
-            >
-              Hangi iplik senin?
-            </PixelHeading>
+            <h2 id="roller-baslik" className="eyebrow">
+              Kimi arıyoruz?
+            </h2>
             <p className="mt-5 max-w-xl text-[1.05rem] leading-relaxed text-cream-dim">
               Derginin her sayısı farklı işlerden oluşuyor. Aşağıdaki alanlardan biri sana
               uyuyorsa başvurunda onu belirtmen yeterli.
@@ -152,9 +141,6 @@ export default function BasvuruPage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 border-t border-maroon-950/15 pt-4 font-script text-[1.45rem] leading-none text-maroon-700">
-                hangisi olursa olsun, önce merhaba de
-              </p>
             </div>
           </div>
         </div>

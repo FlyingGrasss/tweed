@@ -125,7 +125,7 @@ export function ApplicationPanel() {
                     </li>
                     <li className="flex gap-3">
                       <Sparkle className="mt-2 h-2.5 w-2.5 shrink-0 text-pink-300/80" />
-                      <span>Katılmak istediğin alan: yazar, çizer, tasarımcı ya da editör.</span>
+                      <span>Katılmak istediğin alan: yazar, çizer, kıyafet tasarımcısı ya da editör.</span>
                     </li>
                     <li className="flex gap-3">
                       <Sparkle className="mt-2 h-2.5 w-2.5 shrink-0 text-pink-300/80" />

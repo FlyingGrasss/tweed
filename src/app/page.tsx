@@ -465,8 +465,8 @@ export default function HomePage() {
               Join the Weavers
             </PixelHeading>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
-              Yazar, çizer, tasarımcı ya da editör — TWEED’in bir sonraki sayısında sen de
-              yer al.
+              Yazar, çizer, kıyafet tasarımcısı ya da editör — TWEED’in bir sonraki sayısında sen
+              de yer al.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link href="/basvuru" className="btn btn-pink">

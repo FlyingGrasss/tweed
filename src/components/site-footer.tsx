@@ -71,7 +71,7 @@ export function SiteFooter() {
 
       <div className="border-t border-pink-300/10">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-[0.8rem] tracking-[0.08em] text-cream-dim/70 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© 2026 {siteConfig.name} — Öğrencilerin dokuduğu editoryal dergi.</p>
+          <p>© 2026 {siteConfig.name} — Öğrencilerin yarattığı editoryal dergi.</p>
           <p className="font-serif normal-case">Tartan, pembe ve biraz kâğıt tozuyla dokundu.</p>
         </div>
       </div>
