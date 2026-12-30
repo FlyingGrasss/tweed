@@ -8,9 +8,9 @@ export const HOME_TITLE = "TWEED — What is TWEED?";
 
 const socialImage = {
   url: "/media/moodboard.jpg",
-  width: 1170,
-  height: 1542,
-  alt: "TWEED moodboard: bordo tartan zemin, pembe piksel yazılar ve fotoğraf kartları",
+  width: 1184,
+  height: 1184,
+  alt: "TWEED moodboard: bordo kumaş zemin üzerinde bilardo 8 topu, cep saati, dikiş makarası ve “Hello my name is Tweed” kartı",
 };
 
 interface PageMetadataInput {

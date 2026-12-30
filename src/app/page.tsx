@@ -69,9 +69,9 @@ export default function HomePage() {
               <div className="relative overflow-hidden border border-maroon-950/25">
                 <Image
                   src="/media/moodboard.jpg"
-                  alt="TWEED moodboard kolajı: bordo tartan zemin üzerinde “What is TWEED?” piksel yazısı, “Meet the Weavers of Tweed” başlığı, ataşlı polaroid fotoğraf kartları ve alıntılar"
-                  width={1170}
-                  height={1542}
+                  alt="TWEED moodboard kolajı: bordo kumaş zemin üzerinde bilardo 8 topu, cep saati, dikiş makarası, mum mühür, fotoğraf makinesi tutan el ve “Hello my name is Tweed” kartı"
+                  width={1184}
+                  height={1184}
                   sizes="(min-width: 1024px) 410px, (min-width: 640px) 390px, 84vw"
                   className="h-auto w-full"
                   preload

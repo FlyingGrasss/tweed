@@ -30,7 +30,7 @@ pnpm lint       # ESLint
 | Kurucu biyografileri / fotoğrafları | `src/content/weavers.ts` | Fotoğraflar tamam: Yağmur iki, Mete iki fotoğraf (özçekim + çocukluk); gerçek biyografiler bekleniyor |
 | Dergi sayıları ve PDF’ler | `src/content/issues.ts` | Henüz sayı yok; ilk sayı bilgileri bekleniyor |
 | Topluluk tasarımları | `src/content/designs.ts` | Henüz başvuru yok; ilk işler bekleniyor |
-| Moodboard görseli | `public/media/moodboard.jpg` | Yağmur yeni moodboard gönderecek |
+| Moodboard görseli | `public/media/moodboard.jpg` | Canlı: Yağmur'un kare kolaj moodboard'u |
 | İlk sayının kapağı | `src/components/cover-art.tsx` | Mete hazırlayacak; şimdilik çizim kapak |
 
 Moodboard görseli: `public/media/moodboard.jpg`.
