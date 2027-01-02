@@ -41,7 +41,7 @@ export default function HomePage() {
             <PixelHeading as="h1" id="hero-baslik" size="xl" className="mt-5">
               What is TWEED?
             </PixelHeading>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
+            <p className="mt-7 max-w-xl bg-maroon-950 px-4 py-3 text-lg leading-relaxed text-cream-dim sm:px-5 sm:py-4 sm:text-xl">
               {siteConfig.description}
             </p>
 
