@@ -7,10 +7,8 @@ import { OrnamentRule, Sparkle, Tape } from "@/components/decorations";
 import { PhotoCard } from "@/components/photo-card";
 import { PixelHeading } from "@/components/pixel-heading";
 import { PlaidSection } from "@/components/plaid-section";
-import { QuoteFrame } from "@/components/quote-frame";
 import { designs } from "@/content/designs";
 import { archiveIssues, currentIssue } from "@/content/issues";
-import { quotes } from "@/content/quotes";
 import { siteConfig } from "@/content/site";
 import { weavers } from "@/content/weavers";
 import { cn } from "@/lib/cn";
@@ -25,7 +23,6 @@ const PANO_NOTE_WORDS = ["selam", "bir öneri", "küçük bir soru"] as const;
 
 export default function HomePage() {
   const latestDesigns = [...designs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
-  const plainQuotes = quotes.filter((quote) => quote.variant === "plain");
 
   return (
     <>
@@ -345,46 +342,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5 · Alıntılar */}
-      {quotes.length > 0 ? (
-        <section
-          aria-labelledby="alintilar-baslik"
-          className="relative isolate overflow-hidden bg-maroon-950"
-        >
-          <div aria-hidden="true" className="plaid h-2.5 w-full border-y border-maroon-950/70" />
-          <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-            <div className="max-w-2xl">
-              <p className="eyebrow">Moodboard’dan</p>
-              <PixelHeading
-                as="h2"
-                id="alintilar-baslik"
-                size="lg"
-                accent="ilham notları"
-                className="mt-4"
-              >
-                From the moodboard
-              </PixelHeading>
-            </div>
-
-            <div className="mt-12 grid gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
-              {plainQuotes.map((quote, index) => (
-                <div key={quote.id}>
-                  {index > 0 ? <OrnamentRule className="mb-10 lg:hidden" /> : null}
-                  <QuoteFrame
-                    quote={quote.text}
-                    attribution={quote.attribution}
-                    context={quote.context}
-                    variant="plain"
-                    align="left"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* 6 · Pano CTA */}
+      {/* 5 · Pano CTA */}
       <PlaidSection
         shade="soft"
         aria-labelledby="pano-baslik"
@@ -444,7 +402,7 @@ export default function HomePage() {
         </div>
       </PlaidSection>
 
-      {/* 7 · Kapanış CTA */}
+      {/* 6 · Kapanış CTA */}
       <section
         aria-labelledby="katil-baslik"
         className="relative isolate overflow-hidden bg-maroon-900"
