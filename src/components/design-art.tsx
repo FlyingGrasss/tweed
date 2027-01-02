@@ -12,14 +12,14 @@ export interface DesignArtProps {
 }
 
 const DEFAULT_TITLES: Record<DesignArtVariant, string> = {
-  thread: "Topluluk tasarımı — Kırmızı İplik: tartan çizgileri",
-  "pixel-heart": "Topluluk tasarımı — Piksel Kalp",
-  bow: "Topluluk tasarımı — Kurdele: tartan fiyonk",
-  frame: "Topluluk tasarımı — Çerçeveli Cümle: yaldızlı çerçeve",
-  sparkle: "Topluluk tasarımı — Yıldız Tozu: pembe parıltılar",
-  "torn-paper": "Topluluk tasarımı — Yırtık Sayfa: krem kâğıt ve TWEED yazısı",
-  "photo-strip": "Topluluk tasarımı — Fotoğrafçı Şeridi: üç polaroid ve ataş",
-  checker: "Topluluk tasarımı — Kontrol Panosu: damalı desen",
+  thread: "Topluluk tasarımı: bordo tartan desen üzerinde T harfi",
+  "pixel-heart": "Topluluk tasarımı: Piksel Kalp",
+  bow: "Topluluk tasarımı: Kurdele (tartan fiyonk)",
+  frame: "Topluluk tasarımı: Çerçeveli Cümle (yaldızlı çerçeve)",
+  sparkle: "Topluluk tasarımı: Yıldız Tozu (pembe parıltılar)",
+  "torn-paper": "Topluluk tasarımı: Yırtık Sayfa (krem kâğıt ve TWEED yazısı)",
+  "photo-strip": "Topluluk tasarımı: Fotoğrafçı Şeridi (üç polaroid ve ataş)",
+  checker: "Topluluk tasarımı: Kontrol Panosu (damalı desen)",
 };
 
 /* --------------------------------------------------------------------------

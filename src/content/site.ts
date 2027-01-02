@@ -24,8 +24,6 @@ export interface SocialLink {
 
 export interface SiteConfig {
   name: string;
-  /** Kısa slogan; başlık ve alt bilgide kullanılır. */
-  tagline: string;
   /** Meta açıklaması ve giriş metinleri için 1-2 cümlelik tanıtım. */
   description: string;
   email: string;
@@ -45,7 +43,6 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: "TWEED",
-  tagline: "Öğrencilerin dokuduğu editoryal dergi",
   description:
     "TWEED; Yağmur Kepenek ve Mete Topraklı’nın kurduğu, öğrencilerin yazılarını, tasarımlarını ve fikirlerini bir araya getiren bağımsız editoryal dergi ve topluluktur.",
   email: "tweedmagazinee@gmail.com",
@@ -57,19 +54,19 @@ export const siteConfig: SiteConfig = {
   socials: [
     {
       kind: "instagram",
-      label: "Instagram — TWEED",
+      label: "Instagram: TWEED",
       handle: "@tweedmagazine",
       url: "https://www.instagram.com/tweedmagazine/",
     },
     {
       kind: "instagram",
-      label: "Instagram — Yağmur",
+      label: "Instagram: Yağmur",
       handle: "@ygamue",
       url: "https://www.instagram.com/ygamue/",
     },
     {
       kind: "instagram",
-      label: "Instagram — Mete",
+      label: "Instagram: Mete",
       handle: "@metetopraklii",
       url: "https://www.instagram.com/metetopraklii/",
     },

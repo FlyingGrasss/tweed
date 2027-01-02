@@ -2,7 +2,7 @@ import Link from "next/link";
 import { isApplicationFormOpen, siteConfig } from "@/content/site";
 import { OrnamentRule, Sparkle } from "./decorations";
 
-/** Alt bilgi: slogan, gezinme ve sosyal / iletişim bağlantıları. */
+/** Alt bilgi: dergi tanıtımı, gezinme ve iletişim bağlantıları. */
 export function SiteFooter() {
   return (
     <footer className="relative bg-maroon-950">
@@ -15,8 +15,6 @@ export function SiteFooter() {
             <span className="font-pixel text-base tracking-[0.04em] text-pink-300 text-glow-pink">TWEED</span>
             <Sparkle className="h-2.5 w-2.5 text-pink-300/80" />
           </Link>
-          <p className="mt-4 font-script text-3xl leading-none text-pink-200">of Tweed</p>
-          <p className="mt-4 text-[1.05rem] leading-relaxed text-cream-dim">{siteConfig.tagline}.</p>
           <p className="mt-2 text-[0.98rem] leading-relaxed text-cream-dim/85">{siteConfig.description}</p>
           <OrnamentRule className="mt-6" />
         </div>
@@ -71,8 +69,7 @@ export function SiteFooter() {
 
       <div className="border-t border-pink-300/10">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-[0.8rem] tracking-[0.08em] text-cream-dim/70 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© 2026 {siteConfig.name} — Öğrencilerin yarattığı editoryal dergi.</p>
-          <p className="font-serif normal-case">Tartan, pembe ve biraz kâğıt tozuyla dokundu.</p>
+          <p>© 2026 {siteConfig.name}. Öğrencilerin yarattığı editoryal dergi.</p>
         </div>
       </div>
     </footer>

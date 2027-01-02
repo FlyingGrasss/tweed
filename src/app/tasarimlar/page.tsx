@@ -84,7 +84,7 @@ export default function TasarimlarPage() {
             </div>
             {designs.length > 0 ? (
               <p className="max-w-xs text-sm leading-relaxed text-cream-dim/75 sm:text-right">
-                {designs.length} topluluk tasarımı — her biri kendi kâğıdında, kendi notuyla.
+                {designs.length} topluluk tasarımı. Her biri kendi kâğıdında, kendi notuyla.
               </p>
             ) : null}
           </div>

@@ -42,7 +42,7 @@ export default function IletisimPage() {
               Bize Ulaş
             </PixelHeading>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
-              Bir soru, bir fikir, iş birliği önerisi ya da sadece merhaba demek için — TWEED
+              Bir soru, bir fikir, iş birliği önerisi ya da sadece merhaba demek için TWEED
               ekibine en hızlı Instagram’dan ya da e-postayla ulaşabilirsin.
             </p>
           </div>

@@ -37,7 +37,7 @@ export const weavers: Weaver[] = [
     instagramUrl: "https://www.instagram.com/ygamue/",
     role: "Kurucu & Editör",
     // TODO: Gerçek biyografiyle değiştirin.
-    bio: "TWEED’in kelimelerini dokuyan editör. Yazıları, röportajları ve sayıların içeriğini bir araya getiriyor.",
+    bio: "TWEED’in editörü. Yazıları, röportajları ve sayıların içeriğini bir araya getiriyor.",
     photoSrc: "/media/weavers/yagmur-cd.jpg",
     photoAlt: "Yağmur Kepenek, elinde iki albüm CD’siyle yukarıdan çekilmiş bir fotoğrafta",
     secondPhoto: {

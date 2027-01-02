@@ -4,7 +4,7 @@ import { siteConfig } from "@/content/site";
 /** Canlı alan adı. `NEXT_PUBLIC_SITE_URL` yalnızca geçersiz kılmak içindir. */
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tweedmagazine.org";
 
-export const HOME_TITLE = "TWEED — What is TWEED?";
+export const HOME_TITLE = "TWEED | What is TWEED?";
 
 const socialImage = {
   url: "/media/moodboard.jpg",
@@ -25,7 +25,7 @@ interface PageMetadataInput {
  * birleştirdiği için her sayfa bu nesneleri eksiksiz döndürür.
  */
 export function pageMetadata({ title, description, path }: PageMetadataInput): Metadata {
-  const fullTitle = title ? `${title} — TWEED` : HOME_TITLE;
+  const fullTitle = title ? `${title} | TWEED` : HOME_TITLE;
 
   return {
     title: { absolute: fullTitle },

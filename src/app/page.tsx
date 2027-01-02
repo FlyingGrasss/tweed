@@ -113,7 +113,7 @@ export default function HomePage() {
                 Meet the Weavers
               </PixelHeading>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-cream-dim">
-                TWEED’i iki arkadaş kurdu: kelimeleri dokuyan Yağmur ve görsel dilini kuran Mete.
+                TWEED’i iki arkadaş kurdu: derginin editörü Yağmur ve görsel dilini oluşturan Mete.
               </p>
               <OrnamentRule className="mt-7" />
             </div>
@@ -180,7 +180,7 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Link
               href="/dergi"
-              aria-label={`${currentIssue.numberLabel}: ${currentIssue.title} — dergi sayfasına git`}
+              aria-label={`${currentIssue.numberLabel}: ${currentIssue.title}. Dergi sayfasına git.`}
               className="group relative mx-auto block w-full max-w-[260px] sm:max-w-[300px]"
             >
               <Tape className="absolute -top-3 left-8 z-10 -rotate-6" />
@@ -229,7 +229,7 @@ export default function HomePage() {
           <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <Link
               href="/dergi"
-              aria-label="Dergi sayfasına git — ilk sayı hazırlanıyor"
+              aria-label="Dergi sayfasına git. İlk sayı hazırlanıyor."
               className="group relative mx-auto block w-full max-w-[260px] sm:max-w-[300px]"
             >
               <Tape className="absolute -top-3 left-8 z-10 -rotate-6" />
@@ -307,7 +307,7 @@ export default function HomePage() {
                   <Link
                     href="/tasarimlar"
                     className="group block"
-                    aria-label={`${design.title} — ${design.author}. Tasarımlar sayfasına git.`}
+                    aria-label={`${design.title} (${design.author}). Tasarımlar sayfasına git.`}
                   >
                     <div className="relative">
                       <Tape
@@ -465,8 +465,8 @@ export default function HomePage() {
               Join the Weavers
             </PixelHeading>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-dim sm:text-xl">
-              Yazar, çizer, kıyafet tasarımcısı ya da editör — TWEED’in bir sonraki sayısında sen
-              de yer al.
+              TWEED’in bir sonraki sayısında yazar, çizer, kıyafet tasarımcısı ya da editör olarak
+              sen de yer al.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link href="/basvuru" className="btn btn-pink">

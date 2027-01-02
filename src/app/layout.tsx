@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: HOME_TITLE,
-    template: "%s — TWEED",
+    template: "%s | TWEED",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,

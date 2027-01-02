@@ -73,7 +73,7 @@ export function QuoteFrame({
       </blockquote>
       {attribution ? (
         <figcaption className="mt-3 font-serif text-sm font-semibold tracking-[0.2em] text-pink-300 uppercase">
-          — {attribution}
+          {attribution}
         </figcaption>
       ) : null}
     </figure>

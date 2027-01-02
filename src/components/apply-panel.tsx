@@ -17,8 +17,8 @@ function SendChecklist() {
       <li className="flex gap-3">
         <Sparkle className="mt-2 h-2.5 w-2.5 shrink-0 text-pink-300/80" />
         <span>
-          <strong className="font-semibold text-pink-100">Görsel:</strong> işin kendisi — yüksek
-          çözünürlüklü dosya ya da net bir fotoğraf.
+          <strong className="font-semibold text-pink-100">Görsel:</strong> çalışmanın yüksek
+          çözünürlüklü dosyası ya da net bir fotoğrafı.
         </span>
       </li>
       <li className="flex gap-3">
@@ -111,7 +111,7 @@ export function ApplicationPanel() {
                 </PixelHeading>
                 <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream-dim">
                   Başvuru formu çok yakında burada olacak. O zamana kadar ekibe katılmak için bize
-                  Instagram DM ya da e-posta ile ulaşabilirsin — mesajını görünce dönüş yapıyoruz.
+                  Instagram DM ya da e-posta ile ulaşabilirsin. Mesajını görünce yanıtlıyoruz.
                 </p>
 
                 <div className="mt-8">
@@ -194,8 +194,8 @@ export function DesignSubmissionPanel() {
             Tasarımını gönder
           </PixelHeading>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream-dim">
-            Bir kapak, illüstrasyon, kolaj, tipografi denemesi ya da aklına gelen başka bir görsel
-            iş — TWEED vitrini topluluktan gelen her işe açık.
+            TWEED vitrini topluluktan gelen her görsel çalışmaya açık. Kapak, illüstrasyon, kolaj
+            ya da tipografi denemesi gönderebilirsin.
           </p>
           <OrnamentRule className="mt-7" />
           <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-cream-dim/80">

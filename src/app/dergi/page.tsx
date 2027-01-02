@@ -32,7 +32,7 @@ export default function DergiPage() {
             as="h1"
             id="dergi-baslik"
             size="xl"
-            accent="sayı sayı dokundu"
+            accent="yazılar ve tasarımlar"
             className="mt-5"
           >
             Dergi
@@ -149,7 +149,7 @@ export default function DergiPage() {
             id="dergi-cta-baslik"
             size="lg"
             align="center"
-            accent="senin ipliğinle"
+            accent="senin katkınla"
             className="mt-4"
           >
             Sayfada yer al
