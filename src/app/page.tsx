@@ -42,7 +42,9 @@ export default function HomePage() {
               What is TWEED?
             </PixelHeading>
             <p className="mt-7 max-w-xl bg-maroon-950 px-4 py-3 text-lg leading-relaxed text-cream-dim sm:px-5 sm:py-4 sm:text-xl">
-              {siteConfig.description}
+              TWEED Moda dergisi; gençlerin fikirlerini, çizimlerini, tasarımlarını ve hayallerini
+              paylaşabileceği bir topluluktur. Eğer bu amacın bir parçası olmak istiyorsanız
+              sayfamıza göz atın!
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
